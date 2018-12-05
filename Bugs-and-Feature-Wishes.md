@@ -1,0 +1,2 @@
+If any issues occur, which are not covered by this wiki, or you find bugs or have feature wishes, don't hesitate to [open an issue](https://github.com/nils-christian/feature-gen/issues) here at GitHub.
+
