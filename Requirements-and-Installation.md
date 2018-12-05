@@ -1,0 +1,1 @@
+The library requires Java 8 and Xtend 2.14 or newer.
