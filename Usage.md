@@ -28,6 +28,19 @@ Per default, the generated features will have the suffix *_FEATURE*. You can ove
     class Features {   
     }
 
+*feature-gen* generates the following elements from the annotated class:
+* \<RootFeatureName\>Feature: An enumeration containing all features from your feature model.
+* \<RootFeatureName\>FeatureCheckService: A service to set the current variant and to check whether a given feature is active or not.
+* \<RootFeatureName\>SelectedFeatures: An annotation used by the variants.
+* \<RootFeatureName\>Variant: A marker interface used by the variants.
 
+The first two elements are the most important ones, as they are the actual API to check the features in your application.
+
+	RootFeatureCheckService featureCheckService = new RootFeatureCheckService( );
+	featureCheckService.setActiveVariant( Variant1.class );
+
+	if ( featureCheckService.isFeatureActive( RootFeature.MY_FEATURE ) ) {
+	   ...
+	}
 
 # Variants
