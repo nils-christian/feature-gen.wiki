@@ -43,4 +43,26 @@ The first two elements are the most important ones, as they are the actual API t
 	   ...
 	}
 
+Note that the feature check service is immutable once created and thus inherent thread safe.
+
 # Variants
+
+If you do not specify any parameters, feature-gen assumes that the configuration model for your variant is located in a xml file with the same name as the annotated class next to it. However, you **must** always specify the *featuresClass* value. This class must point to the class that is annotated with *FeatureIDEFeatures*. Following variant would expect a file named *Variant1.xml* next to the class.
+
+    @FeatureIDEVariant(featuresClass=Features)
+    class Variant1 {   
+    }
+
+If this is not the case, you can specify the path with the *value* parameter of the annotation. If you do not use a slash, it is assumed that the path is relative to the annotated class. If you do use a slash, it is assumed that the path is relative to the containing source folder. 
+
+    @FeatureIDEVariant(featuresClass=Features, value='/path/to/model/file.xml')
+    class Variant1{   
+    }
+
+***
+**Please note:** Due to restrictions of the active annotations, the file **must** be contained in the same project and the same source folder as the annotated class.
+***
+
+*feature-gen* adds everything to the class so that it can be used to create a new feature check service.
+
+	RootFeatureCheckService featureCheckService = RootFeatureCheckService.of( Variant1.class );
