@@ -34,16 +34,19 @@ Per default, the generated features will have the suffix *_FEATURE*. You can ove
 * \<RootFeatureName\>SelectedFeatures: An annotation used by the variants.
 * \<RootFeatureName\>Variant: A marker interface used by the variants.
 
-The first two elements are the most important ones, as they are the actual API to check the features in your application. You can create new feature check services from a given variant with the static method `of`. You can also create a check service without any features by using the static method `empty`.
+The first two elements are the most important ones, as they are the actual API to check the features in your application. You can create new feature check services from a given variant with the static method `of`.
 
 	RootFeatureCheckService featureCheckService = RootFeatureCheckService.of( Variant1.class );
-	featureCheckService.setActiveVariant( Variant1.class );
 
 	if ( featureCheckService.isFeatureActive( RootFeature.MY_FEATURE ) ) {
 	   ...
 	}
 
-Note that the feature check service is immutable once created and thus inherent thread safe.
+You can also create a check service without any features by using the static method `empty`. Such a service will always return *false* to calls to *isFeatureActive*. This is useful if your application has some baseline functionality that can be used without any variation.
+
+	RootFeatureCheckService featureCheckService = RootFeatureCheckService.empty( );
+
+Note that the feature check services, once created, are immutable and thus inherent thread safe.
 
 # Variants
 
