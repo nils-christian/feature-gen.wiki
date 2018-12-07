@@ -4,6 +4,14 @@ Additional to this Wiki entry, please consult also the project's [JavaDoc](https
 
 The general approach of _feature-gen_ is as following. We are using Xtend's active annotations to parse the model files from your FeatureIDE project and to generate all required classes to actually use the feature model in your application. You therefore usually have one Xtend class annotated with *FeatureIDEFeatures* (referencing the feature file) and multiple Xtend classes annotated with *FeatureIDEVariant* (referencing the configuration files).
 
+In order to use feature-gen in your project, simply add the Maven dependency to your pom.xml. The library requires Java 8 and Xtend 2.14 or newer.
+
+    <dependency>
+	    <groupId>de.rhocas.featuregen</groupId>
+	    <artifactId>featuregen-annotation-processor</artifactId>
+	    <version>1.0.0</version>
+    </dependency>
+
 # Features
 
 If you do not specify any parameters, feature-gen assumes that your feature model is located in a file named *model.xml* next to the annotated class.
