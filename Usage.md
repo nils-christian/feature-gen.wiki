@@ -12,6 +12,8 @@ In order to use feature-gen in your project, simply add the Maven dependency to 
 	    <version>1.0.0</version>
     </dependency>
 
+That does not mean that you have to use Xtend throughout in your whole application. We recommend that you create a single (Maven) module for the features and the variants and have only there a dependency to the annotation processor of feature-gen. Keep also in mind that there are no dependencies from the generated classes to feature-gen. You can therefore use the annotation processor with the *provided* scope.
+
 # Features
 
 If you do not specify any parameters, feature-gen assumes that your feature model is located in a file named *model.xml* next to the annotated class.
