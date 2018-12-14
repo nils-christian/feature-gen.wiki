@@ -277,3 +277,7 @@ An easy way to include the generator in your IDE is to use the *exec-maven-plugi
 		</build>
 	
 	</project>
+
+## Examples
+
+Various examples can be found [here](https://github.com/nils-christian/feature-gen-examples).
