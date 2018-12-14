@@ -2,6 +2,29 @@ Additional to this Wiki entry, please consult also the project's [JavaDoc](https
 
 # General Approach
 
+The *feature-gen* project uses the model files created with the FeatureIDE to generate your features and variants as a simple Java API. There are currently two ways to generate the code: Either you use the Xtend based active annotations or you use the standalone generators, which can be called as simple Java applications. Regardless of which way you prefer, you always get the same Java API.
+
+*feature-gen* generates the following elements from the feature model file:
+* \<RootFeatureName\>Feature: An enumeration containing all features from your feature model.
+* \<RootFeatureName\>FeatureCheckService: A service to check whether a given feature is active or not.
+* \<RootFeatureName\>SelectedFeatures: An annotation used by the variants.
+* \<RootFeatureName\>Variant: A marker interface used by the variants.
+Each configuration model file will be generated into a single variant class.
+
+The first two elements are the most important ones, as they are the actual API to check the features in your application. You can create new feature check services from a given variant with the static method `of`.
+
+	RootFeatureCheckService featureCheckService = RootFeatureCheckService.of( Variant1.class );
+
+	if ( featureCheckService.isFeatureActive( RootFeature.MY_FEATURE ) ) {
+	   ...
+	}
+
+You can also create a check service without any features by using the static method `empty`. Such a service will always return *false* to calls to *isFeatureActive*. This is useful if your application has some baseline functionality that can be used without any variation.
+
+	RootFeatureCheckService featureCheckService = RootFeatureCheckService.empty( );
+
+Note that the feature check services, once created, are immutable and thus inherent thread safe.
+
 ## Xtend Active Annotation
 The general approach of _feature-gen_ using the active annotations is as following. We are using Xtend's active annotations to parse the model files from your FeatureIDE project and to generate all required classes to actually use the feature model in your application. You therefore usually have one Xtend class annotated with *FeatureIDEFeatures* (referencing the feature file) and multiple Xtend classes annotated with *FeatureIDEVariant* (referencing the configuration files).
 
@@ -44,26 +67,6 @@ Per default, the generated features will have the suffix *_FEATURE*. You can ove
     class Features {   
     }
 
-*feature-gen* generates the following elements from the annotated class:
-* \<RootFeatureName\>Feature: An enumeration containing all features from your feature model.
-* \<RootFeatureName\>FeatureCheckService: A service to check whether a given feature is active or not.
-* \<RootFeatureName\>SelectedFeatures: An annotation used by the variants.
-* \<RootFeatureName\>Variant: A marker interface used by the variants.
-
-The first two elements are the most important ones, as they are the actual API to check the features in your application. You can create new feature check services from a given variant with the static method `of`.
-
-	RootFeatureCheckService featureCheckService = RootFeatureCheckService.of( Variant1.class );
-
-	if ( featureCheckService.isFeatureActive( RootFeature.MY_FEATURE ) ) {
-	   ...
-	}
-
-You can also create a check service without any features by using the static method `empty`. Such a service will always return *false* to calls to *isFeatureActive*. This is useful if your application has some baseline functionality that can be used without any variation.
-
-	RootFeatureCheckService featureCheckService = RootFeatureCheckService.empty( );
-
-Note that the feature check services, once created, are immutable and thus inherent thread safe.
-
 ### Variants
 
 If you do not specify any parameters, feature-gen assumes that the configuration model for your variant is located in a xml file with the same name as the annotated class next to it. However, you **must** always specify the *featuresClass* value. This class must point to the class that is annotated with *FeatureIDEFeatures*. Following variant would expect a file named *Variant1.xml* next to the class.
@@ -81,10 +84,6 @@ If this is not the case, you can specify the path with the *value* parameter of 
 ***
 **Please note:** Due to restrictions of the active annotations, the file **must** be contained in the same project and the same source folder as the annotated class.
 ***
-
-*feature-gen* adds everything to the class so that it can be used to create a new feature check service.
-
-	RootFeatureCheckService featureCheckService = RootFeatureCheckService.of( Variant1.class );
 
 ### Standalone Generator
 
