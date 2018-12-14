@@ -1,5 +1,3 @@
-Additional to this Wiki entry, please consult also the project's [JavaDoc](https://www.javadoc.io/doc/de.rhocas.featuregen/featuregen-annotation-processor).
-
 # General Approach
 
 The *feature-gen* project uses the model files created with the FeatureIDE to generate your features and variants as a simple Java API. There are currently two ways to generate the code: Either you use the Xtend based active annotations or you use the standalone generators, which can be called as simple Java applications. Regardless of which way you prefer, you always get the same Java API.
@@ -26,6 +24,9 @@ You can also create a check service without any features by using the static met
 Note that the feature check services, once created, are immutable and thus inherent thread safe.
 
 ## Xtend Active Annotation
+
+Additional to this Wiki entry, please consult also the project's [JavaDoc](https://www.javadoc.io/doc/de.rhocas.featuregen/featuregen-annotation-processor).
+
 The general approach of _feature-gen_ using the active annotations is as following. We are using Xtend's active annotations to parse the model files from your FeatureIDE project and to generate all required classes to actually use the feature model in your application. You therefore usually have one Xtend class annotated with *FeatureIDEFeatures* (referencing the feature file) and multiple Xtend classes annotated with *FeatureIDEVariant* (referencing the configuration files).
 
 In order to use feature-gen in your project, simply add the Maven dependencies to your pom.xml. The library requires Java 8 and Xtend 2.14 or newer.
@@ -86,6 +87,8 @@ If this is not the case, you can specify the path with the *value* parameter of 
 ***
 
 ### Standalone Generator
+
+Additional to this Wiki entry, please consult also the project's [JavaDoc](https://www.javadoc.io/doc/de.rhocas.featuregen/featuregen-generator).
 
 In order to use the standalone generator from *feature-gen* in your project, you need to add the Maven dependencies to your project.
 
