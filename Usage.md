@@ -86,7 +86,7 @@ If this is not the case, you can specify the path with the *value* parameter of 
 **Please note:** Due to restrictions of the active annotations, the file **must** be contained in the same project and the same source folder as the annotated class.
 ***
 
-### Standalone Generator
+## Standalone Generator
 
 Additional to this Wiki entry, please consult also the project's [JavaDoc](https://www.javadoc.io/doc/de.rhocas.featuregen/featuregen-generator).
 
